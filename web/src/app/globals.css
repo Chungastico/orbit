@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #0b1b3a;
+  --color-coral: #ff5a36;
+  --color-mist: #eef1f6;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
 body {
-  background: #0a0a0b;
-  color: #ededef;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", sans-serif;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
