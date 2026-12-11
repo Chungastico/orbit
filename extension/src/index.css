@@ -1,0 +1,16 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #0A0A0B; color: #EDEDEF; font-family: Inter, system-ui, sans-serif; font-size: 13px; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+.popup-root { width: 400px; height: 560px; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: #1F1F23 transparent; }
+@keyframes orbit-sweep { to { transform: rotate(360deg); } }
+.radar-sweep { transform-origin: 90px 90px; animation: orbit-sweep 4s linear infinite; }
+@keyframes orbit-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card-in { animation: orbit-in 180ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .radar-sweep, .card-in { animation: none !important; } * { transition: none !important; } }
