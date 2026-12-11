@@ -6,7 +6,7 @@ export async function setStatus(s: Status) { await setKey("status", s); }
 
 export async function setBadge(n: number) {
   await chrome.action.setBadgeText({ text: n > 0 ? String(n) : "" });
-  await chrome.action.setBadgeBackgroundColor({ color: "#5E6AD2" });
+  await chrome.action.setBadgeBackgroundColor({ color: "#FF5A36" });
 }
 
 /** Heartbeat + discover. Shared by alarm and manual refresh. */

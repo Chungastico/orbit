@@ -1,6 +1,6 @@
 import type { AuthData, CachedDiscover, Settings, Status } from "./types";
 
-export const DEFAULT_API_BASE = "http://localhost:3000";
+export const DEFAULT_API_BASE = "https://orbit-eight-murex-71.vercel.app";
 export const DEFAULT_SETTINGS: Settings = { visible: true, paused: false, room_id: null };
 
 interface Schema {

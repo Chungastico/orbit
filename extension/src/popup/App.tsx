@@ -13,18 +13,9 @@ import { Avatar } from "@/components/ui/avatar";
 import { Linkedin } from "@/components/LinkedinIcon";
 import { Radar } from "./Radar";
 import { PersonCard } from "./PersonCard";
+import { Logo } from "../components/Logo";
 
 const openOptions = () => (chrome.runtime.openOptionsPage ? chrome.runtime.openOptionsPage() : undefined);
-
-function Logo() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden>
-      <rect width="22" height="22" rx="6" fill="#111113" stroke="#1F1F23" />
-      <circle cx="11" cy="11" r="6" fill="none" stroke="#5E6AD2" strokeWidth="1.6" />
-      <circle cx="15.2" cy="6.8" r="1.7" fill="#EDEDEF" />
-    </svg>
-  );
-}
 
 const STATUS_UI: Record<Status, { label: string; dot: string }> = {
   live: { label: "Live", dot: "bg-success" },
@@ -163,7 +154,6 @@ export function App() {
     <div className="popup-root relative flex flex-col bg-bg text-text">
       <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-4">
         <Logo />
-        <span className="text-sm font-semibold">Orbit</span>
         <div className="ml-auto flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] text-muted" aria-live="polite">
             <span className={cn("h-1.5 w-1.5 rounded-full", st.dot, status === "live" && "animate-pulse")} />
@@ -175,7 +165,7 @@ export function App() {
 
       {status === "needs_profile" ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-10 text-center">
-          <Logo />
+          <Logo size={32} wordmark={false} />
           <div className="text-sm font-semibold">Completa tu perfil</div>
           <p className="text-xs text-muted">Necesitamos tu nombre y LinkedIn para que otros te vean.</p>
           <Button onClick={openOptions}>Crear perfil</Button>
@@ -229,7 +219,7 @@ export function App() {
 
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-[#9BA4F0]">
+                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-medium text-[#FF8F73]">
                       {settings.room_id ? `Sala ${settings.room_id}` : "Red compartida"}
                     </span>
                     {settings.room_id && <Button size="sm" variant="ghost" className="ml-auto" onClick={leaveRoom}>Salir</Button>}

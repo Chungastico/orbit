@@ -8,7 +8,7 @@ const variants = cva(
     variants: {
       variant: {
         default: "bg-accent text-white hover:bg-accent-hover",
-        secondary: "border border-border bg-surface2 text-text hover:bg-[#222226]",
+        secondary: "border border-border bg-surface2 text-text hover:bg-[#143063]",
         ghost: "text-muted hover:bg-surface2 hover:text-text",
         danger: "border border-danger/30 text-danger hover:bg-danger/10",
       },

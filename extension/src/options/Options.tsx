@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Logo } from "../components/Logo";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { api, LINKEDIN_PROFILE_RE } from "@/lib/api";
 import { DEFAULT_API_BASE, getApiBase, getKey, setKey } from "@/lib/storage";
@@ -100,7 +101,7 @@ export function Options() {
 
   return (
     <div className="mx-auto max-w-xl px-5 py-10">
-      <h1 className="text-lg font-semibold">Orbit</h1>
+      <h1><Logo size={26} /></h1>
       <p className="mt-1 text-xs text-muted">Tu perfil profesional, visible solo para quienes estén en tu misma sala o red.</p>
 
       {!hasProfile && loaded && (
@@ -133,7 +134,7 @@ export function Options() {
               return (
                 <button type="button" key={k} aria-pressed={on}
                   onClick={() => set("looking_for", on ? p.looking_for.filter((x) => x !== k) : p.looking_for.length < 5 ? [...p.looking_for, k] : p.looking_for)}
-                  className={cn("rounded-full border px-2.5 py-1 text-xs transition-colors duration-150", on ? "border-accent bg-accent/15 text-[#B4BBF5]" : "border-border text-muted hover:text-text")}>
+                  className={cn("rounded-full border px-2.5 py-1 text-xs transition-colors duration-150", on ? "border-accent bg-accent/15 text-[#FFB09E]" : "border-border text-muted hover:text-text")}>
                   {l}
                 </button>
               );
